@@ -12,6 +12,53 @@ body {
   font-family: 'Playfair Display', Georgia, serif;
 }
 
+/* Home: slow drifting gradient blobs. Only `transform` is animated (GPU-composited, no blur filter) for smooth 60fps on phones. */
+.vimana-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+.vimana-blob-a {
+  animation-name: vimana-drift-a;
+  animation-duration: 26s;
+}
+
+.vimana-blob-b {
+  animation-name: vimana-drift-b;
+  animation-duration: 32s;
+}
+
+.vimana-blob-c {
+  animation-name: vimana-drift-c;
+  animation-duration: 38s;
+}
+
+@keyframes vimana-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(18%, 12%, 0) scale(1.18); }
+}
+
+@keyframes vimana-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to { transform: translate3d(-22%, 16%, 0) scale(0.92); }
+}
+
+@keyframes vimana-drift-c {
+  from { transform: translate3d(0, 0, 0) scale(0.95); }
+  to { transform: translate3d(14%, -18%, 0) scale(1.15); }
+}
+
+/* Respect the phone's "Reduce motion" accessibility setting */
+@media (prefers-reduced-motion: reduce) {
+  .vimana-blob {
+    animation: none;
+  }
+}
+
 /* Keep phones from zooming when a field is tapped */
 input,
 select,
