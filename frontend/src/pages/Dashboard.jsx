@@ -13,67 +13,6 @@ import { formatCents } from '../utils/money'
 // animated background every frame is what causes lag on phones.
 const glass = 'rounded-3xl border border-white/70 bg-white/50 shadow-lg shadow-indigo-950/5'
 
-function Icon({ children, className = 'size-5' }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      {children}
-    </svg>
-  )
-}
-
-const QUICK_ACTIONS = [
-  {
-    to: '/add-expense',
-    label: 'Add',
-    icon: (
-      <Icon>
-        <path d="M12 5v14M5 12h14" />
-      </Icon>
-    ),
-  },
-  {
-    to: '/my-bill',
-    label: 'Settle up',
-    icon: (
-      <Icon>
-        <rect width="20" height="12" x="2" y="6" rx="2" />
-        <circle cx="12" cy="12" r="2" />
-      </Icon>
-    ),
-  },
-  {
-    to: '/chores',
-    label: 'Chores',
-    icon: (
-      <Icon>
-        <path d="m3 21 9-9" />
-        <path d="M12.5 4.5 19.5 11.5" />
-        <path d="M15 2 22 9l-6 6-7-7z" />
-      </Icon>
-    ),
-  },
-  {
-    to: '/history',
-    label: 'History',
-    icon: (
-      <Icon>
-        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-        <path d="M3 3v5h5" />
-        <path d="M12 7v5l3 2" />
-      </Icon>
-    ),
-  },
-]
-
 const SECTION_LABEL = {
   food: 'Food',
   boarding_fee: 'Boarding fee',
@@ -398,22 +337,6 @@ export default function Dashboard() {
             )}
           </section>
         )}
-
-        {/* Quick actions */}
-        <nav aria-label="Quick actions" className="grid grid-cols-4 gap-2">
-          {QUICK_ACTIONS.map((a) => (
-            <Link
-              key={a.to}
-              to={a.to}
-              className="flex flex-col items-center gap-1.5 rounded-2xl py-2 text-xs font-medium text-slate-700 transition active:scale-95"
-            >
-              <span className="grid size-12 place-items-center rounded-2xl border border-white/80 bg-white/60 text-indigo-700 shadow-sm">
-                {a.icon}
-              </span>
-              {a.label}
-            </Link>
-          ))}
-        </nav>
 
         {/* Cleaning turn */}
         {turn && <CleaningCard turn={turn} canMarkDone={canMarkDone} busy={busy} onMarkDone={markDone} />}
