@@ -22,12 +22,11 @@ const SECTION_LABEL = {
 }
 
 // Computed once per page visit (keeps render pure)
-function getHeaderText() {
-  const now = new Date()
-  const hour = now.getHours()
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
-  const date = now.toLocaleDateString('en-LK', { weekday: 'long', day: 'numeric', month: 'long' })
-  return { greeting, date }
+function getGreeting() {
+  const hour = new Date().getHours()
+  if (hour < 12) return 'Good morning'
+  if (hour < 17) return 'Good afternoon'
+  return 'Good evening'
 }
 
 function getInitials(name) {
@@ -227,7 +226,7 @@ export default function Dashboard() {
   const penalties = useLoad('/penalties/me')
   const { busy, error: actionError, run } = useAction()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [headerText] = useState(getHeaderText)
+  const [greeting] = useState(getGreeting)
 
   const data = breakdown.data
   const firstName = (user.name || '').split(' ')[0]
@@ -264,11 +263,10 @@ export default function Dashboard() {
 
       <div className="relative z-[1] space-y-4">
         {/* Greeting */}
-        <header className="flex items-start justify-between gap-3 pt-1">
+        <header className="flex items-center justify-between gap-3 pt-1">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-slate-500">{headerText.date}</p>
-            <h1 className="mt-0.5 truncate text-2xl font-bold tracking-tight text-slate-900">
-              {headerText.greeting}, {firstName}
+            <h1 className="truncate text-2xl font-bold tracking-tight text-slate-900">
+              {greeting}, {firstName}
             </h1>
           </div>
 
@@ -301,17 +299,15 @@ export default function Dashboard() {
           </div>
         </header>
 
-        {/* Centered Vimana emblem */}
+        {/* Centered Vimana landing logo */}
         <div className="flex justify-center py-1">
-          <div className="flex size-24 items-center justify-center overflow-hidden rounded-3xl border border-white/80 bg-white/90 p-1.5 shadow-lg shadow-indigo-950/5">
-            <img
-              src="/pwa-512x512.png"
-              alt="Vimana"
-              width="96"
-              height="96"
-              className="h-full w-full object-contain"
-            />
-          </div>
+          <img
+            src="/landing-logo.png"
+            alt="Vimana"
+            width="96"
+            height="96"
+            className="h-24 w-24 object-contain"
+          />
         </div>
 
         <ErrorText text={breakdown.error || actionError} />
