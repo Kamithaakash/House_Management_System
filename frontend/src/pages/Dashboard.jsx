@@ -301,6 +301,19 @@ export default function Dashboard() {
           </div>
         </header>
 
+        {/* Centered Vimana emblem */}
+        <div className="flex justify-center py-1">
+          <div className="flex size-24 items-center justify-center overflow-hidden rounded-3xl border border-white/80 bg-white/90 p-1.5 shadow-lg shadow-indigo-950/5">
+            <img
+              src="/pwa-512x512.png"
+              alt="Vimana"
+              width="96"
+              height="96"
+              className="h-full w-full object-contain"
+            />
+          </div>
+        </div>
+
         <ErrorText text={breakdown.error || actionError} />
 
         {/* Balance */}

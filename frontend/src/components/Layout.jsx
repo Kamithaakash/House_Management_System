@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useLocation } from 'react-router-dom'
 
 function NavIcon({ children }) {
   return (
@@ -75,18 +75,23 @@ const TABS = [
 // Mobile layout: sticky top brand bar, content in the middle, thumb-friendly tab bar at the bottom.
 // Suspense lives INSIDE Layout so the header and bottom tab bar never vanish while switching tabs.
 export default function Layout() {
+  const { pathname } = useLocation()
+  const isHome = pathname === '/dashboard'
+
   return (
     <div className="mx-auto min-h-screen max-w-md bg-slate-50">
-      <header className="sticky top-0 z-10 flex items-center gap-2.5 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md">
-        <img
-          src="/main-logo.png"
-          alt="Vimana logo"
-          width="32"
-          height="32"
-          className="h-8 w-8 object-contain"
-        />
-        <span className="text-base font-bold tracking-tight text-slate-900">Vimana</span>
-      </header>
+      {!isHome && (
+        <header className="sticky top-0 z-10 flex items-center gap-2.5 border-b border-slate-200/80 bg-white/90 px-4 py-3 backdrop-blur-md">
+          <img
+            src="/main-logo.png"
+            alt="Vimana logo"
+            width="32"
+            height="32"
+            className="h-8 w-8 object-contain"
+          />
+          <span className="text-base font-bold tracking-tight text-slate-900">Vimana</span>
+        </header>
+      )}
 
       <main className="p-4 pb-28">
         <Suspense fallback={<p className="py-8 text-center text-sm text-slate-500">Loading...</p>}>
