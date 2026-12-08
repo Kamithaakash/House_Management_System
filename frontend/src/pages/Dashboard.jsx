@@ -4,10 +4,6 @@ import InstallPrompt from '../components/InstallPrompt'
 import { useAuth } from '../context/AuthContext'
 import usePageMeta from '../hooks/usePageMeta'
 
-// Shared glass card style (Flyweight). No backdrop-filter on purpose: blurring an
-// animated background every frame is what causes lag on phones.
-const glass = 'rounded-3xl border border-white/70 bg-white/50 shadow-lg shadow-indigo-950/5'
-
 // Computed once per page visit (keeps render pure)
 function getGreeting() {
   const hour = new Date().getHours()
@@ -23,6 +19,7 @@ function getInitials(name) {
 }
 
 // Animated background: 3 soft radial-gradient blobs drifting slowly (transform only).
+// Warm rose tint harmonizes with the crimson "V" in landing-logo.png.
 const AnimatedBackground = memo(function AnimatedBackground() {
   return (
     <div
@@ -31,22 +28,22 @@ const AnimatedBackground = memo(function AnimatedBackground() {
     >
       <div
         className="vimana-blob vimana-blob-a -left-1/4 -top-[10%] h-[55vh] w-[110%]"
-        style={{ background: 'radial-gradient(closest-side, rgba(99, 102, 241, 0.26), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(99, 102, 241, 0.22), transparent)' }}
       />
       <div
         className="vimana-blob vimana-blob-b -right-1/3 top-[30%] h-[55vh] w-[110%]"
-        style={{ background: 'radial-gradient(closest-side, rgba(56, 189, 248, 0.22), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(56, 189, 248, 0.18), transparent)' }}
       />
       <div
         className="vimana-blob vimana-blob-c -left-1/4 bottom-[-15%] h-[50vh] w-[100%]"
-        style={{ background: 'radial-gradient(closest-side, rgba(16, 185, 129, 0.14), transparent)' }}
+        style={{ background: 'radial-gradient(closest-side, rgba(244, 63, 94, 0.10), transparent)' }}
       />
-      {/* Fade into the top header and bottom tab bar */}
+      {/* Fade into the bottom tab bar */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'linear-gradient(to bottom, rgba(248, 250, 252, 0.9) 0%, transparent 14%, transparent 84%, rgba(248, 250, 252, 0.95) 100%)',
+            'linear-gradient(to bottom, rgba(248, 250, 252, 0.85) 0%, transparent 14%, transparent 84%, rgba(248, 250, 252, 0.95) 100%)',
         }}
       />
     </div>
@@ -67,11 +64,14 @@ export default function Dashboard() {
     <>
       <AnimatedBackground />
 
-      <div className="relative z-[1] space-y-5">
+      <div className="relative z-[1] flex min-h-[calc(100dvh-9rem)] flex-col justify-between gap-6">
         {/* Greeting */}
         <header className="flex items-center justify-between gap-3 pt-1">
           <div className="min-w-0">
-            <h1 className="truncate text-2xl font-bold tracking-tight text-slate-900">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              Welcome back
+            </p>
+            <h1 className="mt-0.5 truncate text-2xl font-bold tracking-tight text-slate-900">
               {greeting}, {firstName}
             </h1>
           </div>
@@ -82,7 +82,7 @@ export default function Dashboard() {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-label="Account menu"
-              className="grid size-11 place-items-center rounded-full border border-white/80 bg-white/60 text-sm font-semibold text-indigo-700 shadow-sm"
+              className="grid size-11 place-items-center rounded-full border border-white/80 bg-white/65 text-sm font-semibold text-indigo-700 shadow-sm transition hover:bg-white/90"
             >
               {getInitials(user.name)}
             </button>
@@ -105,56 +105,66 @@ export default function Dashboard() {
           </div>
         </header>
 
-        {/* Centered Vimana landing logo */}
+        {/* Centered Vimana landing logo with soft brand halo */}
         <div className="flex justify-center py-2">
-          <img
-            src="/landing-logo.png"
-            alt="Vimana"
-            width="96"
-            height="96"
-            className="h-24 w-24 object-contain"
-          />
+          <div className="rounded-[2rem] border border-white/80 bg-white/55 p-4 shadow-xl shadow-indigo-950/5">
+            <img
+              src="/landing-logo.png"
+              alt="Vimana"
+              width="112"
+              height="112"
+              className="h-28 w-28 object-contain"
+            />
+          </div>
         </div>
 
-        {/* House Rules & Terms navigation card */}
-        <Link
-          to="/rules"
-          className={`${glass} flex items-center justify-between gap-4 p-5 transition active:scale-[0.99]`}
-        >
-          <div className="flex min-w-0 items-center gap-3.5">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl border border-white/80 bg-white/70 text-indigo-700 shadow-xs">
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-                className="size-5"
-              >
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" x2="8" y1="13" y2="13" />
-                <line x1="16" x2="8" y1="17" y2="17" />
-              </svg>
-            </span>
-            <div className="min-w-0">
-              <h2 className="text-base font-semibold text-slate-900">House Rules &amp; Terms</h2>
-              <p className="mt-0.5 text-xs text-slate-600">
-                {isAdmin
-                  ? 'View, add, edit, or delete boarding rules'
-                  : 'Read boarding house rules and terms & conditions'}
-              </p>
+        {/* Bottom area: House Rules & Terms card + optional install prompt */}
+        <div className="space-y-3">
+          <Link
+            to="/rules"
+            className="flex items-center justify-between gap-4 rounded-3xl border border-white/80 bg-gradient-to-br from-white/80 via-white/55 to-indigo-50/45 p-5 shadow-lg shadow-indigo-950/5 transition hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.99]"
+          >
+            <div className="flex min-w-0 items-center gap-3.5">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-white/90 bg-white/75 text-indigo-700 shadow-xs">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="size-5"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" x2="8" y1="13" y2="13" />
+                  <line x1="16" x2="8" y1="17" y2="17" />
+                </svg>
+              </span>
+              <div className="min-w-0">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-indigo-700">
+                  House guidelines
+                </span>
+                <h2 className="mt-0.5 text-base font-semibold text-slate-900">House Rules &amp; Terms</h2>
+                <p className="mt-0.5 text-xs text-slate-600">
+                  {isAdmin
+                    ? 'View, add, edit, or delete boarding rules'
+                    : 'Read boarding house rules and terms & conditions'}
+                </p>
+              </div>
             </div>
-          </div>
 
-          <span className="shrink-0 text-sm font-semibold text-indigo-700" aria-hidden="true">
-            →
-          </span>
-        </Link>
+            <span
+              className="grid size-9 shrink-0 place-items-center rounded-full bg-indigo-600/10 text-sm font-semibold text-indigo-700"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </Link>
 
-        <InstallPrompt />
+          <InstallPrompt />
+        </div>
       </div>
     </>
   )
