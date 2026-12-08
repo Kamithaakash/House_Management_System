@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 from sqlalchemy import (
     Boolean, CheckConstraint, Column, Date, DateTime,
-    ForeignKey, Index, Integer, JSON, String, Text, text,
+    ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint, text,
 )
 from app.database import Base
 
@@ -188,4 +188,18 @@ class HouseRule(Base):
     sort_order = Column(Integer, default=0, nullable=False)
     created_by = Column(Integer, ForeignKey("users.id"), nullable=False)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+# 14. Private Personal Notes on House Members
+class MemberNote(Base):
+    __tablename__ = "member_notes"
+    __table_args__ = (
+        UniqueConstraint("owner_id", "target_user_id", name="uq_member_note_owner_target"),
+    )
+
+    id = Column(Integer, primary_key=True)
+    owner_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    target_user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    note = Column(Text, nullable=False)
     updated_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
