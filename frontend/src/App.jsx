@@ -38,6 +38,7 @@ const AddExpense = lazyWithRetry(() => import('./pages/AddExpense'))
 const MyBill = lazyWithRetry(() => import('./pages/MyBill'))
 const History = lazyWithRetry(() => import('./pages/History'))
 const Chores = lazyWithRetry(() => import('./pages/Chores'))
+const Rules = lazyWithRetry(() => import('./pages/Rules'))
 const Admin = lazyWithRetry(() => import('./pages/Admin'))
 
 export default function App() {
@@ -65,6 +66,7 @@ export default function App() {
                 <Route path="/history" element={<History />} />
                 <Route path="/balances" element={<Navigate to="/my-bill" replace />} />
                 <Route path="/chores" element={<Chores />} />
+                <Route path="/rules" element={<Rules />} />
                 <Route path="/admin" element={<ProtectedRoute adminOnly><Admin /></ProtectedRoute>} />
               </Route>
 

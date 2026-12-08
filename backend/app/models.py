@@ -176,3 +176,16 @@ class AuditLog(Base):
     entity_id = Column(Integer, nullable=False)
     details = Column(JSON, nullable=True)
     created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+# 13. House Rules & Terms
+class HouseRule(Base):
+    __tablename__ = "house_rules"
+
+    id = Column(Integer, primary_key=True)
+    title = Column(String(150), nullable=False)
+    description = Column(Text, nullable=False)
+    sort_order = Column(Integer, default=0, nullable=False)
+    created_by = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)

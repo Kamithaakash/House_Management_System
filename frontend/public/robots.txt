@@ -5,6 +5,7 @@ Disallow: /my-bill
 Disallow: /history
 Disallow: /balances
 Disallow: /chores
+Disallow: /rules
 Disallow: /admin
 Disallow: /api/
 

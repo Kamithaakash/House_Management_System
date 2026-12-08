@@ -47,6 +47,7 @@ const STATIC_ROUTES = [
   { route: 'history', title: 'History | Vimana', noindex: true },
   { route: 'balances', title: 'Balances & Payments | Vimana', noindex: true },
   { route: 'chores', title: 'Cleaning Turns | Vimana', noindex: true },
+  { route: 'rules', title: 'House Rules | Vimana', noindex: true },
   { route: 'admin', title: 'Admin | Vimana', noindex: true },
 ]
 

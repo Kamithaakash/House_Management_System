@@ -6,7 +6,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.database import Base, engine, get_db
-from app.routers import auth, chores, expenses, penalties, settlements
+from app.routers import auth, chores, expenses, penalties, rules, settlements
 import app.models  # noqa: F401 - registers all 12 tables with Base
 
 settings = get_settings()
@@ -70,6 +70,7 @@ app.include_router(expenses.router)
 app.include_router(settlements.router)
 app.include_router(chores.router)
 app.include_router(penalties.router)
+app.include_router(rules.router)
 
 
 @app.get("/api/health")
