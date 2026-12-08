@@ -1,4 +1,4 @@
-import { memo, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import InstallPrompt from '../components/InstallPrompt'
 import { useAuth } from '../context/AuthContext'
@@ -18,38 +18,6 @@ function getInitials(name) {
   return (parts[0][0] || '?').toUpperCase()
 }
 
-// Animated background: 3 soft radial-gradient blobs drifting slowly (transform only).
-// Warm rose tint harmonizes with the crimson "V" in landing-logo.png.
-const AnimatedBackground = memo(function AnimatedBackground() {
-  return (
-    <div
-      className="pointer-events-none fixed inset-0 z-0 mx-auto max-w-md overflow-hidden bg-slate-50"
-      aria-hidden="true"
-    >
-      <div
-        className="vimana-blob vimana-blob-a -left-1/4 -top-[10%] h-[55vh] w-[110%]"
-        style={{ background: 'radial-gradient(closest-side, rgba(99, 102, 241, 0.22), transparent)' }}
-      />
-      <div
-        className="vimana-blob vimana-blob-b -right-1/3 top-[30%] h-[55vh] w-[110%]"
-        style={{ background: 'radial-gradient(closest-side, rgba(56, 189, 248, 0.18), transparent)' }}
-      />
-      <div
-        className="vimana-blob vimana-blob-c -left-1/4 bottom-[-15%] h-[50vh] w-[100%]"
-        style={{ background: 'radial-gradient(closest-side, rgba(244, 63, 94, 0.10), transparent)' }}
-      />
-      {/* Fade into the bottom tab bar */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(248, 250, 252, 0.85) 0%, transparent 14%, transparent 84%, rgba(248, 250, 252, 0.95) 100%)',
-        }}
-      />
-    </div>
-  )
-})
-
 export default function Dashboard() {
   usePageMeta('Home | Vimana', '', true) // private: noindex
 
@@ -61,10 +29,7 @@ export default function Dashboard() {
   const isAdmin = user.role === 'admin'
 
   return (
-    <>
-      <AnimatedBackground />
-
-      <div className="relative z-[1] space-y-6">
+    <div className="space-y-6">
         {/* Greeting */}
         <header className="flex items-center justify-between gap-3 pt-1">
           <div className="min-w-0">
@@ -171,7 +136,6 @@ export default function Dashboard() {
 
           <InstallPrompt />
         </div>
-      </div>
-    </>
+    </div>
   )
 }
