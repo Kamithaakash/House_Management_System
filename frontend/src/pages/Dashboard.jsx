@@ -39,15 +39,23 @@ function UrgentPill({ to, tone = 'amber', text, action }) {
   )
 }
 
-function HomeNavCard({ to, badge, title, description, icon }) {
+function HomeNavCard({ to, badge, title, description, icon, count = 0 }) {
   return (
     <Link
       to={to}
       className="flex items-center justify-between gap-4 rounded-3xl border border-white/80 bg-gradient-to-br from-white/80 via-white/55 to-indigo-50/45 p-5 shadow-lg shadow-indigo-950/5 transition hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.99]"
     >
       <div className="flex min-w-0 items-center gap-3.5">
-        <span className="grid size-12 shrink-0 place-items-center rounded-2xl border border-white/90 bg-white/75 text-indigo-700 shadow-xs">
+        <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl border border-white/90 bg-white/75 text-indigo-700 shadow-xs">
           {icon}
+          {count > 0 && (
+            <span
+              aria-label={`${count} unread`}
+              className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1 font-mono text-[10px] font-bold text-white ring-2 ring-white"
+            >
+              {count > 99 ? '99+' : count}
+            </span>
+          )}
         </span>
         <div className="min-w-0">
           <span className="block text-[10px] font-bold uppercase tracking-wider text-indigo-700">
@@ -74,6 +82,7 @@ export default function Dashboard() {
   const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
   const [headerState] = useState(getHeaderState)
+  const [seenAt] = useState(() => localStorage.getItem(`vimana_notices_seen_${user.id}`) || '')
 
   const notices = useLoad('/notices')
   const breakdown = useLoad('/bill/breakdown')
@@ -96,6 +105,7 @@ export default function Dashboard() {
   const hasUrgent = pendingConfirm.length > 0 || urgentChore || !!pendingFine
 
   const latestNotice = notices.data?.[0]
+  const unreadNoticeCount = (notices.data || []).filter((n) => !seenAt || n.updated_at > seenAt).length
 
   return (
     <div className="space-y-6">
@@ -186,6 +196,7 @@ export default function Dashboard() {
           to="/notices"
           badge="Notice board"
           title="House Notices"
+          count={unreadNoticeCount}
           description={
             latestNotice
               ? `Latest: ${latestNotice.title}`

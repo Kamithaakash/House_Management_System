@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Button, ErrorText, Page, cardClass, inputClass, labelClass } from '../components/ui'
 import { useAuth } from '../context/AuthContext'
 import useAction from '../hooks/useAction'
@@ -77,6 +77,16 @@ export default function Notices() {
   const { data: notices, error, reload } = useLoad('/notices')
   const { busy, error: actionError, run } = useAction()
   const [editingId, setEditingId] = useState(null)
+
+  // Mark all currently loaded notices as seen for this user
+  useEffect(() => {
+    if (!notices || notices.length === 0 || !user?.id) return
+    const latest = notices.reduce(
+      (max, n) => (n.updated_at > max ? n.updated_at : max),
+      notices[0].updated_at,
+    )
+    localStorage.setItem(`vimana_notices_seen_${user.id}`, latest)
+  }, [notices, user?.id])
 
   async function addNotice(body) {
     await api('/admin/notices', { method: 'POST', body })
