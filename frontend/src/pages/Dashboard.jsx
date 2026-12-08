@@ -64,7 +64,7 @@ export default function Dashboard() {
     <>
       <AnimatedBackground />
 
-      <div className="relative z-[1] flex min-h-[calc(100dvh-9rem)] flex-col justify-between gap-6">
+      <div className="relative z-[1] space-y-6">
         {/* Greeting */}
         <header className="flex items-center justify-between gap-3 pt-1">
           <div className="min-w-0">
@@ -105,17 +105,23 @@ export default function Dashboard() {
           </div>
         </header>
 
-        {/* Centered Vimana landing logo with soft brand halo */}
-        <div className="flex justify-center py-2">
-          <div className="rounded-[2rem] border border-white/80 bg-white/55 p-4 shadow-xl shadow-indigo-950/5">
-            <img
-              src="/landing-logo.png"
-              alt="Vimana"
-              width="112"
-              height="112"
-              className="h-28 w-28 object-contain"
-            />
-          </div>
+        {/* Centered Vimana landing logo with soft masked crimson/slate aura */}
+        <div className="relative flex justify-center py-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 size-52 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(159, 18, 57, 0.16) 0%, rgba(225, 29, 72, 0.08) 38%, rgba(15, 23, 42, 0.04) 58%, transparent 74%)',
+            }}
+          />
+          <img
+            src="/landing-logo.png"
+            alt="Vimana"
+            width="116"
+            height="116"
+            className="relative z-[1] h-28 w-28 object-contain drop-shadow-sm"
+          />
         </div>
 
         {/* Bottom area: House Rules & Terms card + optional install prompt */}
