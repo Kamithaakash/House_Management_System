@@ -203,3 +203,15 @@ class MemberNote(Base):
     target_user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     note = Column(Text, nullable=False)
     updated_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+
+
+# 15. House Notice Board (Admin announcements)
+class HouseNotice(Base):
+    __tablename__ = "house_notices"
+
+    id = Column(Integer, primary_key=True)
+    title = Column(String(120), nullable=False)
+    message = Column(Text, nullable=False)
+    created_by = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=utc_now, nullable=False)

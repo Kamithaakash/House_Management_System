@@ -2,20 +2,41 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import InstallPrompt from '../components/InstallPrompt'
 import { useAuth } from '../context/AuthContext'
+import useLoad from '../hooks/useLoad'
 import usePageMeta from '../hooks/usePageMeta'
+import { formatCents } from '../utils/money'
 
 // Computed once per page visit (keeps render pure)
-function getGreeting() {
-  const hour = new Date().getHours()
-  if (hour < 12) return 'Good morning'
-  if (hour < 17) return 'Good afternoon'
-  return 'Good evening'
+function getHeaderState() {
+  const now = new Date()
+  const hour = now.getHours()
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
+  return { greeting, todayIso: now.toLocaleDateString('en-CA') }
 }
 
 function getInitials(name) {
   const parts = String(name || '?').trim().split(/\s+/)
   if (parts.length >= 2) return `${parts[0][0]}${parts[1][0]}`.toUpperCase()
   return (parts[0][0] || '?').toUpperCase()
+}
+
+function UrgentPill({ to, tone = 'amber', text, action }) {
+  const tones = {
+    amber: 'border-amber-200/90 bg-amber-50/75 text-amber-900',
+    red: 'border-red-200/90 bg-red-50/75 text-red-900',
+  }
+  const dots = { amber: 'bg-amber-500', red: 'bg-red-500' }
+
+  return (
+    <Link
+      to={to}
+      className={`flex items-center gap-3 rounded-2xl border px-4 py-3 text-sm shadow-sm transition active:scale-[0.99] ${tones[tone]}`}
+    >
+      <span className={`size-2 shrink-0 rounded-full ${dots[tone]}`} />
+      <span className="min-w-0 flex-1 font-medium">{text}</span>
+      <span className="shrink-0 text-xs font-semibold">{action} →</span>
+    </Link>
+  )
 }
 
 function HomeNavCard({ to, badge, title, description, icon }) {
@@ -33,7 +54,7 @@ function HomeNavCard({ to, badge, title, description, icon }) {
             {badge}
           </span>
           <h2 className="mt-0.5 text-base font-semibold text-slate-900">{title}</h2>
-          <p className="mt-0.5 text-xs text-slate-600">{description}</p>
+          <p className="mt-0.5 truncate text-xs text-slate-600">{description}</p>
         </div>
       </div>
 
@@ -52,10 +73,29 @@ export default function Dashboard() {
 
   const { user, logout } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [greeting] = useState(getGreeting)
+  const [headerState] = useState(getHeaderState)
+
+  const notices = useLoad('/notices')
+  const breakdown = useLoad('/bill/breakdown')
+  const chores = useLoad('/chores')
+  const penalties = useLoad('/penalties/me')
 
   const firstName = (user.name || '').split(' ')[0]
   const isAdmin = user.role === 'admin'
+
+  // Urgent action pills (hidden completely when nothing needs immediate attention)
+  const pendingConfirm = (breakdown.data?.pending_settlements || []).filter((s) => s.to_user === user.id)
+  const turn = chores.data?.current_turn ?? null
+  const myGroup = turn ? chores.data.groups.find((g) => g.id === turn.group_id) : null
+  const isMyGroupTurn = !!myGroup && myGroup.member_ids.includes(user.id)
+  const urgentChore =
+    turn &&
+    (isMyGroupTurn || isAdmin) &&
+    (turn.status === 'overdue' || (turn.status === 'active' && turn.due_date <= headerState.todayIso))
+  const pendingFine = penalties.data?.obligations.find((o) => o.status === 'pending')
+  const hasUrgent = pendingConfirm.length > 0 || urgentChore || !!pendingFine
+
+  const latestNotice = notices.data?.[0]
 
   return (
     <div className="space-y-6">
@@ -66,7 +106,7 @@ export default function Dashboard() {
             Welcome back
           </p>
           <h1 className="mt-0.5 truncate text-2xl font-bold tracking-tight text-slate-900">
-            {greeting}, {firstName}
+            {headerState.greeting}, {firstName}
           </h1>
         </div>
 
@@ -110,8 +150,66 @@ export default function Dashboard() {
         />
       </div>
 
+      {/* Urgent action pills (only shown when something needs your tap) */}
+      {hasUrgent && (
+        <section className="space-y-2" aria-label="Action needed">
+          {pendingConfirm.map((s) => (
+            <UrgentPill
+              key={s.id}
+              to="/my-bill"
+              text={`${s.from_name} paid you ${formatCents(s.amount_cents)}`}
+              action="Confirm"
+            />
+          ))}
+          {urgentChore && (
+            <UrgentPill
+              to="/chores"
+              tone={turn.status === 'overdue' ? 'red' : 'amber'}
+              text={turn.status === 'overdue' ? 'Cleaning turn is overdue' : 'Cleaning turn is due today'}
+              action="Open"
+            />
+          )}
+          {pendingFine && (
+            <UrgentPill
+              to="/chores"
+              tone="red"
+              text={`Penalty: pay ${pendingFine.amount_cents != null ? formatCents(pendingFine.amount_cents) : 'fine'} or bring materials`}
+              action="View"
+            />
+          )}
+        </section>
+      )}
+
       {/* Home navigation cards */}
       <div className="space-y-3">
+        <HomeNavCard
+          to="/notices"
+          badge="Notice board"
+          title="House Notices"
+          description={
+            latestNotice
+              ? `Latest: ${latestNotice.title}`
+              : isAdmin
+                ? 'Post or manage house announcements'
+                : 'View boarding house announcements'
+          }
+          icon={
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="size-5"
+            >
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+          }
+        />
+
         <HomeNavCard
           to="/rules"
           badge="House guidelines"
@@ -160,6 +258,28 @@ export default function Dashboard() {
               <circle cx="9" cy="7" r="4" />
               <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
               <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          }
+        />
+
+        <HomeNavCard
+          to="/install"
+          badge="Quick guide"
+          title="Install App Guide"
+          description="How to install Vimana on Android & iPhone"
+          icon={
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="size-5"
+            >
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+              <path d="M12 18h.01" />
             </svg>
           }
         />

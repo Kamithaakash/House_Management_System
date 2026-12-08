@@ -29,7 +29,7 @@
   ],
   "headers": [
     {
-      "source": "/(dashboard|add-expense|my-bill|history|balances|chores|rules|members|admin|api/.*)",
+      "source": "/(dashboard|add-expense|my-bill|history|balances|chores|rules|notices|members|admin|api/.*)",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
