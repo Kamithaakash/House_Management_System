@@ -6,6 +6,7 @@ Disallow: /history
 Disallow: /balances
 Disallow: /chores
 Disallow: /rules
+Disallow: /members
 Disallow: /admin
 Disallow: /api/
 
