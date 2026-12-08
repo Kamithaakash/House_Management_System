@@ -43,7 +43,7 @@ function HomeNavCard({ to, badge, title, description, icon, count = 0 }) {
   return (
     <Link
       to={to}
-      className="flex items-center justify-between gap-4 rounded-3xl border border-white/80 bg-gradient-to-br from-white/80 via-white/55 to-indigo-50/45 p-5 shadow-lg shadow-indigo-950/5 transition hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.99]"
+      className="group flex items-center justify-between gap-4 rounded-3xl border border-white/80 bg-gradient-to-br from-white/80 via-white/55 to-indigo-50/45 p-5 shadow-lg shadow-indigo-950/5 transition hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.99]"
     >
       <div className="flex min-w-0 items-center gap-3.5">
         <span className="relative grid size-12 shrink-0 place-items-center rounded-2xl border border-white/90 bg-white/75 text-indigo-700 shadow-xs">
@@ -67,10 +67,20 @@ function HomeNavCard({ to, badge, title, description, icon, count = 0 }) {
       </div>
 
       <span
-        className="grid size-9 shrink-0 place-items-center rounded-full bg-indigo-600/10 text-sm font-semibold text-indigo-700"
+        className="grid size-9 shrink-0 place-items-center rounded-full border border-indigo-200/60 bg-indigo-50/80 text-indigo-700 transition group-hover:translate-x-0.5"
         aria-hidden="true"
       >
-        →
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-4"
+        >
+          <path d="m9 18 6-6-6-6" />
+        </svg>
       </span>
     </Link>
   )
