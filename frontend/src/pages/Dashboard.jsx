@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import InstallPrompt from '../components/InstallPrompt'
+import PublicFooter from '../components/PublicFooter'
 import { useAuth } from '../context/AuthContext'
 import useLoad from '../hooks/useLoad'
 import usePageMeta from '../hooks/usePageMeta'
@@ -323,6 +324,8 @@ export default function Dashboard() {
 
         <InstallPrompt />
       </div>
+
+      <PublicFooter />
     </div>
   )
 }
