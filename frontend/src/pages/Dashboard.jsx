@@ -134,7 +134,27 @@ export default function Dashboard() {
   const unreadNoticeCount = (notices.data || []).filter((n) => !seenAt || n.updated_at > seenAt).length
 
   return (
-    <div className="space-y-6">
+    <>
+      {/* Responsive blurred & masked geometric background */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0 mx-auto max-w-md overflow-hidden bg-slate-50"
+        aria-hidden="true"
+      >
+        <img
+          src="/test1.webp"
+          alt=""
+          className="h-full w-full scale-105 object-cover object-center opacity-80 blur-[2px]"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to bottom, rgba(248, 250, 252, 0.72) 0%, rgba(248, 250, 252, 0.22) 25%, rgba(248, 250, 252, 0.28) 78%, rgba(248, 250, 252, 0.92) 100%)',
+          }}
+        />
+      </div>
+
+      <div className="relative z-[1] space-y-6">
       {/* Greeting */}
       <header className="flex items-center justify-between gap-3 pt-1">
         <div className="min-w-0">
@@ -323,6 +343,7 @@ export default function Dashboard() {
 
         <InstallPrompt />
       </div>
-    </div>
+      </div>
+    </>
   )
 }
