@@ -70,22 +70,14 @@ export default function Dashboard() {
           </div>
         </header>
 
-        {/* Centered Vimana landing logo with soft masked crimson/slate aura */}
-        <div className="relative flex justify-center py-4">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(159, 18, 57, 0.07) 0%, rgba(225, 29, 72, 0.03) 40%, transparent 70%)',
-            }}
-          />
+        {/* Centered Vimana landing logo */}
+        <div className="flex justify-center py-4">
           <img
             src="/landing-logo.png"
             alt="Vimana"
             width="116"
             height="116"
-            className="relative z-[1] h-28 w-28 object-contain drop-shadow-sm"
+            className="h-28 w-28 object-contain"
           />
         </div>
 
