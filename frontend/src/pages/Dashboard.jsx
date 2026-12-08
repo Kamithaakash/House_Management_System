@@ -74,10 +74,10 @@ export default function Dashboard() {
         <div className="relative flex justify-center py-4">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 size-52 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="pointer-events-none absolute left-1/2 top-1/2 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(159, 18, 57, 0.16) 0%, rgba(225, 29, 72, 0.08) 38%, rgba(15, 23, 42, 0.04) 58%, transparent 74%)',
+                'radial-gradient(circle, rgba(159, 18, 57, 0.07) 0%, rgba(225, 29, 72, 0.03) 40%, transparent 70%)',
             }}
           />
           <img
